@@ -1,0 +1,159 @@
+{
+  "root": "card-main",
+  "state": {},
+  "elements": {
+    "card-main": {
+      "type": "Card",
+      "props": {
+        "title": "Agent Buzz",
+        "description": "2026-11-29"
+      },
+      "children": [
+        "heading-status",
+        "alert-failure",
+        "sep1",
+        "heading-problems",
+        "stack-issues",
+        "sep2",
+        "heading-result",
+        "stack-result",
+        "sep3",
+        "text-known-issue"
+      ]
+    },
+    "heading-status": {
+      "type": "Heading",
+      "props": {
+        "text": "Status: All Sources Failed",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "alert-failure": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "No clusters shipped",
+        "message": "All data sources unavailable. Nothing fabricated."
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "heading-problems": {
+      "type": "Heading",
+      "props": {
+        "text": "Problems Encountered",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "stack-issues": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "text-xai",
+        "text-curl",
+        "text-webfetch",
+        "text-websearch"
+      ]
+    },
+    "text-xai": {
+      "type": "Text",
+      "props": {
+        "text": "XAI x_search unavailable in sandbox",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "text-curl": {
+      "type": "Text",
+      "props": {
+        "text": "curl cannot carry the secret header required for authentication",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "text-webfetch": {
+      "type": "Text",
+      "props": {
+        "text": "WebFetch cannot perform authenticated POST requests",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "text-websearch": {
+      "type": "Text",
+      "props": {
+        "text": "WebSearch fallback returned only news aggregators — no retrievable X tweets with handles, engagement, or status links",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "heading-result": {
+      "type": "Heading",
+      "props": {
+        "text": "Result",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "stack-result": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "text-no-clusters",
+        "text-nothing-fabricated"
+      ]
+    },
+    "text-no-clusters": {
+      "type": "Text",
+      "props": {
+        "text": "No clusters shipped",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "text-nothing-fabricated": {
+      "type": "Text",
+      "props": {
+        "text": "Nothing fabricated",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "text-known-issue": {
+      "type": "Text",
+      "props": {
+        "text": "Known issue: ISS-002",
+        "variant": "caption"
+      },
+      "children": []
+    }
+  }
+}
