@@ -1,25 +1,23 @@
-Heartbeat complete. No notification sent — all findings dedup'd against the last 48h.
+Heartbeat complete. `HEARTBEAT_OK · STATUS_PAGE=WATCH`
 
 ## Summary
 
-Ran the heartbeat skill for the 08:00 UTC slot (executed ~09:57 UTC, 2026-11-29).
+Ran the full heartbeat check sweep for 2026-11-30 09:01 UTC.
 
 **Checks:**
-- **P0 (failed/stuck):** none. All three enabled skills (autoresearch, agent-buzz, heartbeat) report `last_status: success`, `consecutive_failures: 0`, `success_rate: 1`.
-- **P0 self-check:** heartbeat last succeeded ~12.9h ago → well under 36h → clears. Overall holds at WATCH, not DEGRADED.
-- **P1:** no open PRs, no urgent issues.
-- **P2:** no new flagged memory follow-ups.
-- **P3 (stale):** autoresearch (~246h) and agent-buzz (~259h) both stale vs daily schedule — symptoms of ISS-001/ISS-002/ISS-003.
+- **P0 (failed/stuck/degraded):** Clear. All three enabled skills (`autoresearch`, `agent-buzz`, `heartbeat`) show `last_status: success`, `consecutive_failures: 0`, `success_rate: 1`. No stuck dispatches.
+- **P0 self-check:** heartbeat last succeeded ~23.1h ago — under the 36h line, so overall stays WATCH, not DEGRADED.
+- **P1:** No open PRs, no urgent issues.
+- **P2:** No new flagged memory items.
+- **P3 (stale schedules):** `autoresearch` still stale (~264h, ties to ISS-001/ISS-003). Notably, **`agent-buzz` recovered** — its dispatch refreshed to 2026-11-29 18:35 UTC (~14.4h ago), no longer stale, though ISS-002 still blocks its content output.
 - **Open issues:** ISS-001, ISS-002, ISS-003 — all open, high severity, unchanged.
 
-**Overall:** 🟡 WATCH (scheduler staleness + high open issues; no P0 flags).
+**Overall: 🟡 WATCH** — driven by autoresearch staleness plus three persistent high-severity issues.
 
-**Dedup:** WATCH is driven entirely by the known autoresearch/agent-buzz staleness tied to ISS-001/002/003, all logged within the last 48h (11-28 21:03 run). No new root cause → **no notification sent**.
+**Notification:** None sent — all findings dedup against logs from 11-28/11-29 within the 48h window; no new root cause.
 
 **Files modified:**
-- `docs/status.md` — regenerated public status page (Updated 2026-11-29 09:57 UTC, Overall WATCH, 3 open issues, next run heartbeat at 14:00 UTC; Token pulse omitted — no token-report file).
-- `memory/logs/2026-11-29.md` — created with full heartbeat findings.
+- `docs/status.md` — regenerated public status page (WATCH, 3 open issues, agent-buzz noted as recovered, next run heartbeat 14:00 UTC; Token pulse omitted — no token-report file exists)
+- `memory/logs/2026-11-30.md` — created with full run log
 
-**Follow-up needed:** ISS-001, ISS-002, ISS-003 remain open and are the root cause of the sustained WATCH state — autoresearch (var=Agents misconfig), agent-buzz (XAI_API_KEY unset), and the intermittent scheduler. These need a repair skill (skill-repair/autoresearch) to close; heartbeat only surfaces them.
-
-The `docs/status.md` change lands on `main` via the workflow's auto-commit step.
+**Follow-up needed:** ISS-001 (autoresearch `var=Agents` misconfig), ISS-002 (agent-buzz `XAI_API_KEY`), and ISS-003 (intermittent scheduler) remain the root causes keeping the fleet in WATCH. These need operator/repair-skill attention — they're outside heartbeat's remit to fix.
