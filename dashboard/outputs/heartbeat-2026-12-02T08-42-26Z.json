@@ -1,0 +1,201 @@
+{
+  "root": "card-main",
+  "state": {},
+  "elements": {
+    "card-main": {
+      "type": "Card",
+      "props": {
+        "title": "Heartbeat",
+        "description": "Scheduler health monitoring"
+      },
+      "children": [
+        "alert-degraded",
+        "sep-1",
+        "stack-main-issue",
+        "sep-2",
+        "stack-stale-skills",
+        "sep-3",
+        "stack-summary"
+      ]
+    },
+    "alert-degraded": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "🔴 DEGRADED",
+        "message": "Heartbeat missed 5 scheduled slots (11-30 14:00 → 12-02 08:00, no run at all on 12-01)"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stack-main-issue": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "stat-last-success",
+        "text-past-threshold",
+        "text-root-cause",
+        "text-impact"
+      ]
+    },
+    "stat-last-success": {
+      "type": "Stat",
+      "props": {
+        "label": "Last successful run",
+        "value": "47.6h ago",
+        "delta": "11.6h past threshold",
+        "trend": "down"
+      }
+    },
+    "text-past-threshold": {
+      "type": "Text",
+      "props": {
+        "text": "Self-check threshold: 36h",
+        "variant": "caption"
+      }
+    },
+    "text-root-cause": {
+      "type": "Text",
+      "props": {
+        "text": "Root cause: Scheduler outage (ISS-003)",
+        "variant": "body"
+      }
+    },
+    "text-impact": {
+      "type": "Text",
+      "props": {
+        "text": "Now affects heartbeat itself, not just other skills",
+        "variant": "caption"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stack-stale-skills": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-stale",
+        "row-autoresearch",
+        "row-agent-buzz"
+      ]
+    },
+    "heading-stale": {
+      "type": "Heading",
+      "props": {
+        "text": "Also Stale",
+        "level": "h3"
+      }
+    },
+    "row-autoresearch": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "stat-autoresearch",
+        "badge-iss001"
+      ]
+    },
+    "stat-autoresearch": {
+      "type": "Stat",
+      "props": {
+        "label": "autoresearch",
+        "value": "312h stale"
+      }
+    },
+    "badge-iss001": {
+      "type": "Badge",
+      "props": {
+        "text": "ISS-001",
+        "variant": "outline"
+      }
+    },
+    "row-agent-buzz": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "stat-agent-buzz",
+        "badge-iss002"
+      ]
+    },
+    "stat-agent-buzz": {
+      "type": "Stat",
+      "props": {
+        "label": "agent-buzz",
+        "value": "62h stale"
+      }
+    },
+    "badge-iss002": {
+      "type": "Badge",
+      "props": {
+        "text": "ISS-002",
+        "variant": "outline"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stack-summary": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-status",
+        "text-no-failed",
+        "text-no-prs",
+        "text-action"
+      ]
+    },
+    "heading-status": {
+      "type": "Heading",
+      "props": {
+        "text": "Current Status",
+        "level": "h3"
+      }
+    },
+    "text-no-failed": {
+      "type": "Text",
+      "props": {
+        "text": "✓ No failed/stuck skills",
+        "variant": "body"
+      }
+    },
+    "text-no-prs": {
+      "type": "Text",
+      "props": {
+        "text": "✓ No open PRs or urgent issues",
+        "variant": "body"
+      }
+    },
+    "text-action": {
+      "type": "Text",
+      "props": {
+        "text": "⚠ Action needed: Fix scheduler intermittency (ISS-003) — scheduled runs are being skipped for days at a time",
+        "variant": "lead"
+      }
+    }
+  }
+}
