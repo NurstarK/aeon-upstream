@@ -1,0 +1,82 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "Autoresearch — Agents"
+      },
+      "children": [
+        "alert-error",
+        "sep-1",
+        "matches-section"
+      ]
+    },
+    "alert-error": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "Skill Not Found",
+        "message": "No skill directory exists at skills/Agents/. Re-run with var set to an existing skill name."
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "matches-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "matches-heading",
+        "matches-list"
+      ]
+    },
+    "matches-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Closest Matches",
+        "level": "h4"
+      }
+    },
+    "matches-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "match-1",
+        "match-2",
+        "match-3"
+      ]
+    },
+    "match-1": {
+      "type": "Badge",
+      "props": {
+        "text": "agent-buzz",
+        "variant": "outline"
+      }
+    },
+    "match-2": {
+      "type": "Badge",
+      "props": {
+        "text": "agent-displacement",
+        "variant": "outline"
+      }
+    },
+    "match-3": {
+      "type": "Badge",
+      "props": {
+        "text": "ai-framework-watch",
+        "variant": "outline"
+      }
+    }
+  }
+}
