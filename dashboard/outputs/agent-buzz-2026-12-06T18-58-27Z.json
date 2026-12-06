@@ -1,0 +1,171 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "Agent Buzz — 2026-12-06",
+        "description": "Valuation talk dominated — Cognition's $78B tripled its September mark — while builders quietly debated whether MCP earns its keep versus plain files."
+      },
+      "children": [
+        "main-stack"
+      ]
+    },
+    "main-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "cognition-heading",
+        "cognition-stories",
+        "sep-1",
+        "mcp-heading",
+        "mcp-stories",
+        "sep-2",
+        "ondevice-heading",
+        "ondevice-stories",
+        "sep-3",
+        "footer-text"
+      ]
+    },
+    "cognition-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Cognition's $78B round",
+        "level": "h2"
+      }
+    },
+    "cognition-stories": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story-rohanpaul_ai",
+        "story-eladgil",
+        "story-edzitron"
+      ]
+    },
+    "story-rohanpaul_ai": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Cognition raised $3B+ at $78B, tripling its May price; third round of 2026.",
+        "href": "https://x.com/rohanpaul_ai/status/2128610082535645264",
+        "source": "@rohanpaul_ai"
+      }
+    },
+    "story-eladgil": {
+      "type": "StoryLink",
+      "props": {
+        "title": "A 9x investor's bull case: Citi ran Devin across 14,000 engineers, ~30% vendor-spend cut.",
+        "href": "https://x.com/eladgil/status/2128623188938838496",
+        "source": "@eladgil"
+      }
+    },
+    "story-edzitron": {
+      "type": "StoryLink",
+      "props": {
+        "title": "The skeptic's counter to the raise: \"what does this company do?\"",
+        "href": "https://x.com/edzitron/status/2128608718077952268",
+        "source": "@edzitron"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "mcp-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "MCP vs. files-in-a-CLI",
+        "level": "h2"
+      }
+    },
+    "mcp-stories": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story-AlexGDimakis",
+        "story-rauchg"
+      ]
+    },
+    "story-AlexGDimakis": {
+      "type": "StoryLink",
+      "props": {
+        "title": "SlackBench (140 cross-tool tasks): agents fed local files beat MCP access on efficiency and performance.",
+        "href": "https://x.com/AlexGDimakis/status/2128631039019057620",
+        "source": "@AlexGDimakis"
+      }
+    },
+    "story-rauchg": {
+      "type": "StoryLink",
+      "props": {
+        "title": "The counterpoint: hosted X MCP lets any agent ground on live events — \"so useful.\"",
+        "href": "https://x.com/rauchg/status/2129347953827668189",
+        "source": "@rauchg"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "ondevice-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "On-device agents",
+        "level": "h2"
+      }
+    },
+    "ondevice-stories": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story-OpenBMB",
+        "story-mvanhorn"
+      ]
+    },
+    "story-OpenBMB": {
+      "type": "StoryLink",
+      "props": {
+        "title": "MiniCPM5-15B-A2.5B: 15B total / 2.5B active, open-source, ranked #1 on capability density for on-device agents.",
+        "href": "https://x.com/OpenBMB/status/2128481966773452987",
+        "source": "@OpenBMB"
+      }
+    },
+    "story-mvanhorn": {
+      "type": "StoryLink",
+      "props": {
+        "title": "A practitioner's full playbook: \"Every Agentic Engineering Hack I Know (December 2026).\"",
+        "href": "https://x.com/mvanhorn/status/2129342988807725062",
+        "source": "@mvanhorn"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "footer-text": {
+      "type": "Text",
+      "props": {
+        "text": "Source: websearch (xai key unset, ISS-002) · candidates: 32 → kept: 7",
+        "variant": "caption"
+      }
+    }
+  }
+}
