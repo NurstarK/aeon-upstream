@@ -1,25 +1,22 @@
+Heartbeat complete. No notification sent (nothing new needs attention).
+
 ## Summary
 
-Ran the **heartbeat** skill (12-05, ~21:22 UTC slot). Soul files are empty templates → neutral tone.
+Ran the `heartbeat` skill — ambient fleet-health check at the 08:00 UTC slot (actual ~09:03 UTC).
 
-**Verdict: 🟡 WATCH — recovered from 🔴 DEGRADED** (held 12-02 and 12-04).
-
-**Checks:**
-- **P0 failed/stuck:** none. All 3 enabled skills (autoresearch, agent-buzz, heartbeat) show `last_status: success`, 0 consecutive failures, 100% success rate.
-- **P0 self-check:** **cleared** — heartbeat `last_success` is 2026-12-04T16:01:40Z (~29.4h ago), under the 36h threshold. This is the recovery driver; the DEGRADED self-check breach from 12-02/12-04 no longer fires.
+**Findings (all priority tiers):**
+- **P0 (failed/stuck/degraded):** none. All three enabled skills (`autoresearch`, `agent-buzz`, `heartbeat`) show `last_status: success`, `consecutive_failures: 0`, `success_rate: 100%`.
+- **P0 self-check:** heartbeat's own `last_success` is ~35.6h old — just under the 36h threshold, so **not DEGRADED** (barely). It missed four scheduled slots since 12-05, consistent with the known scheduler intermittency (ISS-003).
 - **P1:** no open PRs, no urgent issues.
 - **P2:** no new flagged memory items.
-- **P3:** agent-buzz stale (~146.8h vs 48h, blocked by ISS-002/003); autoresearch ~38.1h — within bounds, not stale.
-- **Open issues:** ISS-001/002/003 still open, high severity → keeps overall at WATCH alongside the agent-buzz staleness.
+- **P3 (stale skills):** `autoresearch` crossed the 48h staleness line (~74h since last success) — a continuation of ISS-003/ISS-001, not a new issue. `agent-buzz` **recovered** (ran successfully 12-06 18:59, down from 146h stale).
 
-**Notification:** none sent. No new attention items; the persistent WATCH drivers were already notified on 12-02 and appear in last-48h logs. The DEGRADED→WATCH move is a recovery, not an escalation → suppressed per dedup.
+**Overall status:** 🟡 WATCH (driven by the three open high-severity issues ISS-001/002/003 and autoresearch staleness).
+
+**Notification:** none sent — all WATCH drivers were already notified (12-02) and appear in recent logs; no new escalation. Deduped per skill rules.
 
 **Files modified:**
-- `docs/status.md` — regenerated (Overall 🟡 WATCH, Updated 2026-12-05 21:22 UTC, 3 open issues, next run autoresearch 07:00 UTC; Token pulse omitted — no token-report file).
-- `memory/logs/2026-12-05.md` — created with full findings.
+- `docs/status.md` — regenerated public status page (WATCH, 3 open issues, next run heartbeat 14:00 UTC, skill table sorted by last run; Token pulse omitted — no token-report file).
+- `memory/logs/2026-12-07.md` — new daily log with full heartbeat findings.
 
-**Follow-ups (operator action, unchanged):** ISS-001 (set autoresearch `var` to a real skill), ISS-002 (set `XAI_API_KEY` for agent-buzz), ISS-003 (scheduler intermittency — still dropping slots). These are long-standing and already tracked.
-
-Both files land on `main` via the workflow's auto-commit step.
-
-HEARTBEAT_OK · STATUS_PAGE=WATCH
+**Follow-ups:** The three open config/secret issues (ISS-001 autoresearch var, ISS-002 XAI_API_KEY, ISS-003 scheduler intermittency) remain the persistent WATCH drivers and need repair-skill / operator attention — but those are tracked, not newly actionable here.
