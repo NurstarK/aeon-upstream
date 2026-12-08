@@ -1,2 +1,1 @@
-*Autoresearch — Agents*
-Aborted: Skill 'Agents' not found. No skill directory exists at skills/Agents/. Closest matches: agent-buzz, agent-displacement, ai-framework-watch. Re-run with var set to an existing skill name.
+Skill 'Agents' not found. Autoresearch aborted — no skills/Agents/SKILL.md exists. Closest matches: agent-buzz, agent-displacement. Re-run with var= set to an exact skill name.

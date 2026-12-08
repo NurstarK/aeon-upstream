@@ -1,0 +1,88 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "Autoresearch"
+      },
+      "children": [
+        "alert-error",
+        "separator-1",
+        "suggestions-section"
+      ]
+    },
+    "alert-error": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "Skill 'Agents' not found",
+        "message": "Autoresearch aborted — no skills/Agents/SKILL.md exists."
+      },
+      "children": []
+    },
+    "separator-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "suggestions-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "closest-heading",
+        "matches-stack",
+        "instruction-text"
+      ]
+    },
+    "closest-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Closest matches",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "matches-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-buzz",
+        "badge-displacement"
+      ]
+    },
+    "badge-buzz": {
+      "type": "Badge",
+      "props": {
+        "text": "agent-buzz",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "badge-displacement": {
+      "type": "Badge",
+      "props": {
+        "text": "agent-displacement",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "instruction-text": {
+      "type": "Text",
+      "props": {
+        "text": "Re-run with var= set to an exact skill name.",
+        "variant": "muted"
+      },
+      "children": []
+    }
+  }
+}
