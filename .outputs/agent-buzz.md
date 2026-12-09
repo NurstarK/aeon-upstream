@@ -1,24 +1,18 @@
-*Agent Buzz — 2026-12-06*
-_Valuation talk dominated — Cognition's $78B tripled its September mark — while builders quietly debated whether MCP earns its keep versus plain files._
+## Summary
 
-*Cognition's $78B round*
-• @rohanpaul_ai — Cognition raised $3B+ at $78B, tripling its May price; third round of 2026.
-  https://x.com/rohanpaul_ai/status/2128610082535645264
-• @eladgil — A 9x investor's bull case: Citi ran Devin across 14,000 engineers, ~30% vendor-spend cut.
-  https://x.com/eladgil/status/2128623188938838496
-• @edzitron — The skeptic's counter to the raise: "what does this company do?"
-  https://x.com/edzitron/status/2128608718077952268
+Ran the **agent-buzz** skill with `var=AI` for 2026-12-09.
 
-*MCP vs. files-in-a-CLI*
-• @AlexGDimakis — SlackBench (140 cross-tool tasks): agents fed local files beat MCP access on efficiency and performance.
-  https://x.com/AlexGDimakis/status/2128631039019057620
-• @rauchg — The counterpoint: hosted X MCP lets any agent ground on live events — "so useful."
-  https://x.com/rauchg/status/2129347953827668189
+**What I did:**
+- Read `MEMORY.md` and the last 3 days of logs; built a dedup set of 7 URLs from the 2026-12-06 run (no agent-buzz ran on 12-07/12-08).
+- Primary X.AI `x_search` and the WebFetch fallback were unusable — the sandbox refused env-var expansion and `XAI_API_KEY` is unset (ISS-002). Fell through to **step-3 WebSearch** (same posture as the 12-06 run). WebSearch returns no engagement counts, so signal scoring was skipped; selected by recency + role + concreteness, using snowflake-ID ordering for the 30h staleness gate.
+- Surfaced ~45 candidates across 6 searches → **kept 5** after skip-gates. Dropped stale items (SlackBench, Cooperation Bench, the Dec-1 collaboration-bench wave, Forma, MCP-context threads), two dups already in the dedup set (@AlexGDimakis, @mvanhorn), off-topic posts (Mecka robotics data, Perfect media), a low-signal conspiracy hot-take (@KimChiSpicey), and satire (@christianelton).
+- Clustered into 3 narratives: **Coding agents keep shipping** (CommandCodeAI, testingcatalog), **Seed money into agents** (Apptor $7M, punctua/Anthropic), **The coworker gap** (BrendanFoody). All 5 selections are fresh (Dec 8–9) and new vs. dedup.
 
-*On-device agents*
-• @OpenBMB — MiniCPM5-15B-A2.5B: 15B total / 2.5B active, open-source, ranked #1 on capability density for on-device agents.
-  https://x.com/OpenBMB/status/2128481966773452987
-• @mvanhorn — A practitioner's full playbook: "Every Agentic Engineering Hack I Know (December 2026)."
-  https://x.com/mvanhorn/status/2129342988807725062
+**Status: `AGENT_BUZZ_OK`** — 5 tweets, 3 clusters.
 
-<!-- _src: websearch (xai key unset, ISS-002) · candidates: 32 → kept: 7_ -->
+**Files created/modified:**
+- `.pending-notify/1796840368.md` — the notification, queued for post-run delivery
+- `memory/logs/2026-12-09.md` — log entry with status code and dedup URLs
+- `.buzz-msg.md` — leftover temp file (harmless; `rm` required an approval that wasn't granted)
+
+**Note / follow-up:** I could not invoke `./notify` directly — `bash` runs hit an approval gate in this session, and the inline command-substitution form is blocked by the sandbox pre-check. Per the CLAUDE.md sandbox fallback I wrote the message straight into `.pending-notify/`, which the workflow's post-run delivery step picks up; no channel was delivered inline. Underlying blockers remain **ISS-002** (`XAI_API_KEY` missing → forces degraded websearch path, no engagement metrics) — worth resolving to restore real signal scoring.
