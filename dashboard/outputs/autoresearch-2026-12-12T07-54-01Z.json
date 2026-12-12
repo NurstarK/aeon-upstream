@@ -1,0 +1,23 @@
+{
+  "root": "card-autoresearch",
+  "state": {},
+  "elements": {
+    "card-autoresearch": {
+      "type": "Card",
+      "props": {
+        "title": "autoresearch"
+      },
+      "children": [
+        "alert-error"
+      ]
+    },
+    "alert-error": {
+      "type": "Alert",
+      "props": {
+        "title": "Error",
+        "message": "Skill 'Agents' not found.",
+        "type": "error"
+      }
+    }
+  }
+}
