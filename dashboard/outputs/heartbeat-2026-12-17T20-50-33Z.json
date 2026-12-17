@@ -1,0 +1,197 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "Heartbeat"
+      },
+      "children": [
+        "alert-degraded",
+        "sep1",
+        "section-dispatch",
+        "sep2",
+        "section-diagnosis",
+        "sep3",
+        "section-metrics"
+      ]
+    },
+    "alert-degraded": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "🔴 DEGRADED",
+        "message": "Scheduler stalled. No skill has dispatched since 2026-12-12."
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-dispatch": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-dispatch",
+        "text-no-dispatch",
+        "heading-skill-runs",
+        "stack-skill-runs"
+      ]
+    },
+    "heading-dispatch": {
+      "type": "Heading",
+      "props": {
+        "text": "Dispatch Status",
+        "level": "h2"
+      }
+    },
+    "text-no-dispatch": {
+      "type": "Text",
+      "props": {
+        "text": "No skill has dispatched since 2026-12-12"
+      }
+    },
+    "heading-skill-runs": {
+      "type": "Heading",
+      "props": {
+        "text": "Last Skill Runs",
+        "level": "h3"
+      }
+    },
+    "stack-skill-runs": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "stat-heartbeat",
+        "stat-autoresearch",
+        "stat-agent-buzz"
+      ]
+    },
+    "stat-heartbeat": {
+      "type": "Stat",
+      "props": {
+        "label": "heartbeat",
+        "value": "2026-12-11",
+        "delta": "~149h stale"
+      }
+    },
+    "stat-autoresearch": {
+      "type": "Stat",
+      "props": {
+        "label": "autoresearch",
+        "value": "2026-12-12"
+      }
+    },
+    "stat-agent-buzz": {
+      "type": "Stat",
+      "props": {
+        "label": "agent-buzz",
+        "value": "2026-12-09"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-diagnosis": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-diagnosis",
+        "text-root-cause",
+        "text-escalation",
+        "text-skill-health"
+      ]
+    },
+    "heading-diagnosis": {
+      "type": "Heading",
+      "props": {
+        "text": "Diagnosis",
+        "level": "h2"
+      }
+    },
+    "text-root-cause": {
+      "type": "Text",
+      "props": {
+        "text": "Root cause: dispatch issue, not skill health. All skills at 100% — no failed or stuck skills in state."
+      }
+    },
+    "text-escalation": {
+      "type": "Text",
+      "props": {
+        "text": "Escalation of open ISS-003 (now a full stall, not intermittent)."
+      }
+    },
+    "text-skill-health": {
+      "type": "Text",
+      "props": {
+        "text": "All skills are far past 2× their normal interval."
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-metrics": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-metrics",
+        "stack-metrics"
+      ]
+    },
+    "heading-metrics": {
+      "type": "Heading",
+      "props": {
+        "text": "Metrics",
+        "level": "h2"
+      }
+    },
+    "stack-metrics": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "stat-prs",
+        "stat-issues",
+        "badge-status"
+      ]
+    },
+    "stat-prs": {
+      "type": "Stat",
+      "props": {
+        "label": "Open PRs",
+        "value": "0"
+      }
+    },
+    "stat-issues": {
+      "type": "Stat",
+      "props": {
+        "label": "Urgent Issues",
+        "value": "0"
+      }
+    },
+    "badge-status": {
+      "type": "Badge",
+      "props": {
+        "text": "Status Page: DEGRADED",
+        "variant": "destructive"
+      }
+    }
+  }
+}
