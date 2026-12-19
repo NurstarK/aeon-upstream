@@ -1,23 +1,21 @@
-Heartbeat complete.
+Heartbeat run complete.
 
 ## Summary
 
-Ran the heartbeat ambient check for 2026-12-19 09:31 UTC.
+Ran the `heartbeat` skill at 15:08 UTC (2026-12-19). All priority checks executed against the authoritative state sources.
 
-**Checks**
-- **P0 — failed/stuck skills:** Clean. No failed, stuck, consecutive-failure (≥3), or chronic (success_rate<0.5) entries in `cron-state.json`. All 3 enabled skills read 100% success.
-- **P0 — self-check:** Heartbeat `last_success` is 2026-12-18 20:44 UTC (~13h ago), within the 36h threshold — did not fire. Heartbeat is dispatching on schedule again.
-- **P1:** 0 open PRs, 0 urgent issues.
-- **P2:** Nothing flagged in MEMORY.md.
-- **P3 — stale skills:** `autoresearch` (last success 12-12, ~7d) and `agent-buzz` (last success 12-09, ~10d) remain stalled past 2× their daily interval — the ongoing ISS-003 scheduler issue.
+**Findings by tier:**
+- **P0 (failed/stuck/degraded):** None. All 3 enabled skills (`autoresearch`, `agent-buzz`, `heartbeat`) show `success`, 100% success rate, 0 consecutive failures. Heartbeat self-check clean — last success ~5.5h ago, well within the 36h threshold.
+- **P1 (PRs/issues):** 0 open PRs, 0 urgent issues.
+- **P2 (memory):** Nothing new or time-sensitive flagged.
+- **P3 (stale scheduled skills — ISS-003):** `autoresearch` (daily) last succeeded ~7d ago and `agent-buzz` (daily) ~10d ago — both exceed 2× their interval and remain non-dispatching. Heartbeat itself continues on schedule.
 
-**Notification:** Skipped. The ISS-003 staleness was already notified on 12-17 and re-logged 12-18, both inside the 48h dedup window — no duplicate sent.
+**Overall status: 🟡 WATCH** — driven by P3 staleness plus 3 open high-severity issues (ISS-001/002/003); no P0 flags.
 
-**Overall status:** 🟡 WATCH (P3 staleness + 3 open high-severity issues; no P0).
+**Notification:** Skipped per dedup rules — the ISS-003 scheduler-stall / staleness condition was last notified 12-17 20:49 (~42h ago, inside the 48h window) and re-logged 12-18 and 12-19 09:31.
 
-**Files modified**
-- `docs/status.md` — regenerated public status page (WATCH, 3 open issues, next run heartbeat 14:00 UTC; token pulse omitted, no token-report article exists).
-- `memory/logs/2026-12-19.md` — logged findings and the dedup-skip decision.
+**Files modified:**
+- `docs/status.md` — regenerated public status page (Overall 🟡 WATCH, next run `agent-buzz` at 17:30 UTC, Token pulse omitted since no `articles/token-report-*.md` exists).
+- `memory/logs/2026-12-19.md` — appended the 15:08 UTC run entry.
 
-**Follow-up needed**
-- ISS-001/ISS-002/ISS-003 remain open: `autoresearch` (var=Agents → non-existent skill), `agent-buzz` (XAI_API_KEY unset), and the scheduler only reliably dispatching `heartbeat`. These need a repair skill or operator intervention — heartbeat is read-only and can't fix config.
+**Follow-up needed:** ISS-003 (scheduler intermittently skipping dispatches) remains the root blocker keeping `autoresearch` and `agent-buzz` stale — needs a repair skill / config fix, not another heartbeat notification.
