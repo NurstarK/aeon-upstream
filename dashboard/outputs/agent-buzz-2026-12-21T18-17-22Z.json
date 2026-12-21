@@ -1,0 +1,79 @@
+{
+  "root": "card-buzz",
+  "state": {},
+  "elements": {
+    "card-buzz": {
+      "type": "Card",
+      "props": {
+        "title": "Agent Buzz",
+        "description": "2026-12-21"
+      },
+      "children": [
+        "alert-main",
+        "sep-1",
+        "stack-failures",
+        "sep-2",
+        "text-commitment"
+      ]
+    },
+    "alert-main": {
+      "type": "Alert",
+      "props": {
+        "title": "All sources failed",
+        "type": "error"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stack-failures": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "item-xai",
+        "item-webfetch",
+        "item-websearch"
+      ]
+    },
+    "item-xai": {
+      "type": "Text",
+      "props": {
+        "text": "X.AI x_search: curl blocked by sandbox env-var/approval",
+        "variant": "body"
+      }
+    },
+    "item-webfetch": {
+      "type": "Text",
+      "props": {
+        "text": "WebFetch POST: returned 405 (auth required)",
+        "variant": "body"
+      }
+    },
+    "item-websearch": {
+      "type": "Text",
+      "props": {
+        "text": "WebSearch: returned only articles, no tweet-level candidates with handles/status IDs/engagement",
+        "variant": "body"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "text-commitment": {
+      "type": "Text",
+      "props": {
+        "text": "No digest sent — not fabricating tweets.",
+        "variant": "muted"
+      }
+    }
+  }
+}
