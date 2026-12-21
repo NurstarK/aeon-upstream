@@ -1,0 +1,270 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Heartbeat Status Report",
+        "description": "System health self-check"
+      },
+      "children": [
+        "alert",
+        "sep1",
+        "content_stack"
+      ]
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "🔴 DEGRADED",
+        "message": "Heartbeat self-check fired"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "content_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "timing_section",
+        "sep2",
+        "cause_section",
+        "sep3",
+        "cascade_section",
+        "sep4",
+        "stats_section"
+      ]
+    },
+    "timing_section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "timing_heading",
+        "last_success",
+        "elapsed_time",
+        "threshold_info"
+      ]
+    },
+    "timing_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Execution Timing",
+        "level": "h3"
+      }
+    },
+    "last_success": {
+      "type": "Text",
+      "props": {
+        "text": "Last successful execution: 2026-12-19 15:09 UTC",
+        "variant": "body"
+      }
+    },
+    "elapsed_time": {
+      "type": "Stat",
+      "props": {
+        "label": "Time elapsed",
+        "value": "~42h",
+        "delta": "OVERDUE",
+        "trend": "down"
+      }
+    },
+    "threshold_info": {
+      "type": "Text",
+      "props": {
+        "text": "Staleness threshold: 36 hours",
+        "variant": "caption"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "cause_section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "cause_heading",
+        "cause_badge",
+        "impact_text"
+      ]
+    },
+    "cause_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Root Cause & Impact",
+        "level": "h3"
+      }
+    },
+    "cause_badge": {
+      "type": "Badge",
+      "props": {
+        "text": "Scheduler stall (ISS-003)",
+        "variant": "destructive"
+      }
+    },
+    "impact_text": {
+      "type": "Text",
+      "props": {
+        "text": "Impact: Has halted the fallback skill itself",
+        "variant": "body"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "cascade_section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "missed_slots_subsection",
+        "other_skills_subsection"
+      ]
+    },
+    "missed_slots_subsection": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "missed_heading",
+        "missed_slots"
+      ]
+    },
+    "missed_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Missed Execution Slots",
+        "level": "h4"
+      }
+    },
+    "missed_slots": {
+      "type": "Text",
+      "props": {
+        "text": "2026-12-19 20:00, all 2026-12-20, and 2026-12-21 08:00",
+        "variant": "body"
+      }
+    },
+    "other_skills_subsection": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "other_heading",
+        "autoresearch",
+        "agent_buzz"
+      ]
+    },
+    "other_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Other Stale Skills (Dark)",
+        "level": "h4"
+      }
+    },
+    "autoresearch": {
+      "type": "Text",
+      "props": {
+        "text": "autoresearch — ~9 days stale",
+        "variant": "muted"
+      }
+    },
+    "agent_buzz": {
+      "type": "Text",
+      "props": {
+        "text": "agent-buzz — ~12 days stale",
+        "variant": "muted"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stats_section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "stats_heading",
+        "stats_grid",
+        "config_issues_detail"
+      ]
+    },
+    "stats_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Issue Statistics",
+        "level": "h3"
+      }
+    },
+    "stats_grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat_prs",
+        "stat_urgent",
+        "stat_config"
+      ]
+    },
+    "stat_prs": {
+      "type": "Stat",
+      "props": {
+        "label": "Open PRs",
+        "value": "0"
+      }
+    },
+    "stat_urgent": {
+      "type": "Stat",
+      "props": {
+        "label": "Urgent Issues",
+        "value": "0"
+      }
+    },
+    "stat_config": {
+      "type": "Stat",
+      "props": {
+        "label": "High-Severity Config Issues",
+        "value": "3"
+      }
+    },
+    "config_issues_detail": {
+      "type": "Text",
+      "props": {
+        "text": "Issues: ISS-001, ISS-002, ISS-003",
+        "variant": "caption"
+      }
+    }
+  }
+}
