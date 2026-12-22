@@ -1,21 +1,22 @@
-Heartbeat run complete.
+Heartbeat complete.
 
 ## Summary
 
-Ran the `heartbeat` skill (14:00 UTC slot, actual 2026-12-22 14:55 UTC). All priority checks passed — the fleet has **recovered** from yesterday's 🔴 DEGRADED state.
+Ran the **heartbeat** skill (20:39 UTC — the 20:00 scheduled slot). All priority checks came back clean; no notification sent.
 
 **Checks:**
-- **P0:** All green by metrics (no failed/stuck skills, no `consecutive_failures ≥ 3`, no chronic failures). Heartbeat self-check: last success ~30.2h ago — under the 36h threshold, does not fire. State shows all three enabled skills (autoresearch, agent-buzz, heartbeat) with recent successes.
-- **P1:** 0 open PRs, 0 urgent issues.
-- **P2:** nothing new flagged.
-- **P3:** heartbeat missed three slots (residual ISS-003 intermittency, recovering this run); autoresearch and agent-buzz both ran within interval.
+- **P0 — Failed/stuck/degraded:** 🟢 All green. No failed skills, none stuck in `dispatched` >45m, no `consecutive_failures ≥ 3`, no chronic failures. All 3 enabled skills (autoresearch, agent-buzz, heartbeat) read 100% success.
+- **P0 — Self-check:** 🟢 heartbeat's own `last_success` was 14:56 UTC today (~5.7h ago), well under the 36h threshold. The scheduler continues recovering from ISS-003 — the 14:00 and 20:00 slots both fired today, a clear improvement over the 12-21 dark-fallback state.
+- **P1 — PRs/issues:** 0 open PRs, 0 urgent issues.
+- **P2 — memory:** nothing new flagged.
+- **P3 — stale skills:** all enabled skills within threshold (agent-buzz missed today's 17:30 slot ~3h ago but is under the 2× = 48h staleness cutoff).
 
-**Overall: 🟡 WATCH** — no P0 flags, but 3 open high-severity issues (ISS-001/002/003) and heartbeat slot gaps keep it off green.
+**Overall status:** 🟡 WATCH — driven solely by the 3 standing open high-severity issues (ISS-001/002/003); no P0 flags.
 
-**Notification:** Skipped — every finding is already in the logs within 48h and the situation de-escalated (no new threshold crossed), so the dedup rule applies.
+**Notification:** Skipped — no new threshold-crossing signal; the three issues are longstanding and already logged within 48h.
 
 **Files modified:**
-- `docs/status.md` — regenerated: 🟡 WATCH, updated timestamp, skill table re-sorted by recency, 3 open issues, next run = agent-buzz 17:30 UTC (token pulse omitted, no report file).
-- `memory/logs/2026-12-22.md` — appended heartbeat run entry (`HEARTBEAT_OK · STATUS_PAGE=WATCH`).
+- `docs/status.md` — regenerated public status page (🟡 WATCH, 3 open issues, next run autoresearch 07:00 UTC)
+- `memory/logs/2026-12-22.md` — appended the 20:39 heartbeat log entry
 
-**Follow-up:** ISS-001 (autoresearch `var=Agents` → nonexistent skill), ISS-002 (agent-buzz `XAI_API_KEY` unset), and ISS-003 (intermittent scheduler) remain open — all already tracked, no action taken here. The status page auto-commits via the workflow.
+**Follow-up needed:** The three open high-severity issues remain unresolved — ISS-001 (autoresearch `var=Agents` points to a non-existent skill), ISS-002 (agent-buzz missing `XAI_API_KEY`), and ISS-003 (intermittent scheduler dispatch, now visibly recovering). These are repair-skill territory, not heartbeat's to fix.
