@@ -1,0 +1,23 @@
+{
+  "root": "card_main",
+  "state": {},
+  "elements": {
+    "card_main": {
+      "type": "Card",
+      "props": {
+        "title": "autoresearch"
+      },
+      "children": [
+        "alert_error"
+      ]
+    },
+    "alert_error": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "Skill 'Agents' not found",
+        "message": "autoresearch needs var= set to an existing skill directory (e.g. agent-buzz or agent-displacement)."
+      }
+    }
+  }
+}
