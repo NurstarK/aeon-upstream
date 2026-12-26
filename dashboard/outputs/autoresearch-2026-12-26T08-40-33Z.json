@@ -1,0 +1,23 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "Autoresearch — Agents"
+      },
+      "children": [
+        "error-alert"
+      ]
+    },
+    "error-alert": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "Aborted",
+        "message": "Skill 'Agents' not found. No skill directory skills/Agents/ exists.\n\nDid you mean: agent-buzz, agent-displacement, or ai-framework-watch?\n\nRe-run with a valid var= skill name."
+      }
+    }
+  }
+}

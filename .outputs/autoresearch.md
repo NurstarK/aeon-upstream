@@ -1,1 +1,2 @@
-Skill 'Agents' not found. autoresearch needs var= set to an existing skill directory (e.g. agent-buzz or agent-displacement).
+*Autoresearch — Agents*
+Aborted: Skill 'Agents' not found. No skill directory skills/Agents/ exists. Did you mean agent-buzz, agent-displacement, or ai-framework-watch? Re-run with a valid var= skill name.
