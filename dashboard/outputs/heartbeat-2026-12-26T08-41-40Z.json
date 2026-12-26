@@ -1,0 +1,198 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "Aeon Heartbeat",
+        "description": "Scheduler health and skill status"
+      },
+      "children": [
+        "alert-degraded",
+        "sep-1",
+        "status-section",
+        "sep-2",
+        "skills-section",
+        "sep-3",
+        "incident-section"
+      ]
+    },
+    "alert-degraded": {
+      "type": "Alert",
+      "props": {
+        "title": "🔴 Aeon DEGRADED — scheduler dark",
+        "type": "error"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "status-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-status",
+        "stat-heartbeat",
+        "text-skipped"
+      ]
+    },
+    "heading-status": {
+      "type": "Heading",
+      "props": {
+        "text": "Heartbeat Status",
+        "level": "h3"
+      }
+    },
+    "stat-heartbeat": {
+      "type": "Stat",
+      "props": {
+        "label": "Last Heartbeat Run",
+        "value": "2026-12-23 14:18 UTC",
+        "delta": "~66 hours ago",
+        "trend": "down"
+      }
+    },
+    "text-skipped": {
+      "type": "Text",
+      "props": {
+        "text": "Skipped slots: 2026-12-23 20:00, all of 2026-12-24, all of 2026-12-25, 2026-12-26 08:00",
+        "variant": "body"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "skills-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-skills",
+        "grid-skills"
+      ]
+    },
+    "heading-skills": {
+      "type": "Heading",
+      "props": {
+        "text": "Enabled Skills Past Interval",
+        "level": "h3"
+      }
+    },
+    "grid-skills": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-heartbeat",
+        "badge-autoresearch",
+        "badge-buzz"
+      ]
+    },
+    "badge-heartbeat": {
+      "type": "Badge",
+      "props": {
+        "text": "heartbeat (~66h)",
+        "variant": "destructive"
+      }
+    },
+    "badge-autoresearch": {
+      "type": "Badge",
+      "props": {
+        "text": "autoresearch (~98h)",
+        "variant": "destructive"
+      }
+    },
+    "badge-buzz": {
+      "type": "Badge",
+      "props": {
+        "text": "agent-buzz (~110h)",
+        "variant": "destructive"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "incident-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-incident",
+        "text-no-failure",
+        "text-cause",
+        "text-outage",
+        "heading-actions",
+        "text-actions-taken",
+        "text-actions-needed"
+      ]
+    },
+    "heading-incident": {
+      "type": "Heading",
+      "props": {
+        "text": "Incident Analysis",
+        "level": "h3"
+      }
+    },
+    "text-no-failure": {
+      "type": "Text",
+      "props": {
+        "text": "No skill is failing on its own — this is the recurring scheduler intermittency, now a multi-day outage.",
+        "variant": "body"
+      }
+    },
+    "text-cause": {
+      "type": "Text",
+      "props": {
+        "text": "Root Cause: ISS-003 (recurring scheduler intermittency)",
+        "variant": "lead"
+      }
+    },
+    "text-outage": {
+      "type": "Text",
+      "props": {
+        "text": "Duration: Multi-day outage across 2026-12-23 through 2026-12-26",
+        "variant": "body"
+      }
+    },
+    "heading-actions": {
+      "type": "Heading",
+      "props": {
+        "text": "Actions & Next Steps",
+        "level": "h4"
+      }
+    },
+    "text-actions-taken": {
+      "type": "Badge",
+      "props": {
+        "text": "✓ Cron-state and status page updated",
+        "variant": "secondary"
+      }
+    },
+    "text-actions-needed": {
+      "type": "Badge",
+      "props": {
+        "text": "⚠ Dispatch workflow needs investigation",
+        "variant": "outline"
+      }
+    }
+  }
+}
