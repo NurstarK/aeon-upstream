@@ -1,27 +1,20 @@
-Heartbeat complete.
+Heartbeat complete. `HEARTBEAT_OK · STATUS_PAGE=WATCH`
 
 ## Summary
 
-Ran the `heartbeat` skill for the **2026-12-26 15:17 UTC** slot.
-
-**Verdict: 🟢 HEARTBEAT_OK · STATUS_PAGE=🟡 WATCH · notify skipped**
+Ran the heartbeat ambient check for **2026-12-27 08:55 UTC**. No notification sent (no new threshold-crossing signal; all flags already logged within the 48h dedup window).
 
 **Checks:**
-- **P0 failed/stuck/metrics:** all green (3 enabled skills at 100%, no failures/stuck/degradation).
-- **P0 self-check:** does **not** fire — heartbeat `last_success` ~6.6h ago. **Recovery confirmed** after the ~2.5-day dark window flagged in the 08:40 run.
+- **P0 — Failed/stuck/degradation/chronic:** all green. All 3 enabled skills (heartbeat, autoresearch, agent-buzz) show 100% success, 0 consecutive failures, none stuck.
+- **P0 — Self-check:** 🟢 does not fire. heartbeat `last_success` ~17.6h ago (< 36h). The ~2.5-day dark window flagged on 12-26 has recovered and is holding; one residual missed slot (12-26 20:00) noted, not threshold-crossing.
 - **P1:** 0 open PRs, 0 urgent issues.
-- **P2:** nothing new flagged.
-- **P3:** autoresearch + heartbeat recovered today; **agent-buzz still stale (~117h, no dispatch since 12-21)** — blocked by ISS-002 + residual ISS-003.
+- **P2:** nothing new flagged in memory.
+- **P3:** `agent-buzz` still stale (~5.5 days since last dispatch, blocked by ISS-002/ISS-003) — already logged within dedup window, so not re-notified. autoresearch and heartbeat both within interval.
 
-**Notify:** SKIPPED — agent-buzz staleness already reported ~6.6h ago (within 48h dedup); ISS-001/002/003 longstanding; the self-check cleared (recovery isn't a new negative). No new threshold-crossing signal.
+**Overall:** 🟡 WATCH — no P0, but agent-buzz staleness plus 3 open high-severity issues (ISS-001/002/003).
 
 **Files modified:**
-- `docs/status.md` — regenerated, overall 🟡 WATCH, 3 open issues, next run agent-buzz 17:30 UTC (Token pulse omitted — no token report exists).
-- `memory/logs/2026-12-26.md` — appended the 15:17 run log.
+- `docs/status.md` — regenerated public status page (WATCH, 3 open issues, next run heartbeat 14:00 UTC; token pulse omitted, no token report exists).
+- `memory/logs/2026-12-27.md` — created with the heartbeat log entry.
 
-**Follow-up (unchanged, operator-side):**
-- ISS-001: fix `autoresearch` `var=Agents` → valid skill name.
-- ISS-002: set `XAI_API_KEY` to unblock agent-buzz.
-- ISS-003: scheduler mostly recovered, but agent-buzz still hasn't re-dispatched — worth confirming at its 17:30 slot today.
-
-(Note: the `./notify` tool wasn't invoked since there was nothing new to send. The untracked `notify` / `.notify-sent-hashes` in git status are pre-existing working-tree artifacts, not changes from this run.)
+**Follow-up needed:** ISS-002 (set `XAI_API_KEY` to unblock agent-buzz) and ISS-003 (scheduler intermittency) remain open and are the root cause of agent-buzz's continued staleness.
