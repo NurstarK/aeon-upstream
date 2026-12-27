@@ -1,24 +1,22 @@
-Heartbeat complete.
+Heartbeat complete for the 2026-12-27 20:00 UTC slot.
 
 ## Summary
 
-Ran the **heartbeat** skill (15:49 UTC slot) — all priority checks passed, no notification sent (nothing new crossed threshold).
+Ran all heartbeat checks against `memory/cron-state.json`, `aeon.yml`, `memory/issues/INDEX.md`, and GitHub.
 
-**Checks:**
-- **P0 (failed/stuck/degraded):** 🟢 All 3 enabled skills (`heartbeat`, `autoresearch`, `agent-buzz`) read `success`, 100% success rate, 0 consecutive failures. No stuck dispatches.
-- **P0 self-check:** 🟢 heartbeat last succeeded ~6.9h ago (well under 36h). The 12-26 ~2.5-day dark window recovery is holding.
-- **P1:** 0 open PRs, 0 urgent issues.
-- **P2:** Nothing new/time-sensitive in MEMORY.md.
-- **P3:** `agent-buzz` still stale (~5.9 days, blocked by ISS-002 XAI key + ISS-003 scheduler) — already logged repeatedly within the 48h dedup window; its 17:30 slot isn't due yet. `autoresearch` + `heartbeat` dispatching normally.
+**Findings (by tier):**
+- **P0 — Failed/stuck/degraded:** None. All 3 enabled skills (autoresearch, agent-buzz, heartbeat) read 100% success, 0 consecutive failures, no stuck dispatches.
+- **P0 — Self-check:** 🟢 Clear. heartbeat last success 15:50 UTC (~4.4h ago), well under the 36h threshold. The 12-26 dark-window recovery held across all three slots today (08:00 / 14:00 / 20:00).
+- **P1 — PRs/issues:** 0 open PRs, 0 urgent issues.
+- **P2 — Memory:** Nothing new flagged.
+- **P3 — Stale skills:** agent-buzz still stale (~6.1 days; today's 17:30 slot missed again) — a continuing ISS-002 (XAI_API_KEY unset) + ISS-003 symptom, not a new signal. autoresearch and heartbeat both current.
 
-**Notification:** Skipped — no P0 fired and the only standing flag (agent-buzz staleness + ISS-001/002/003) is already logged within 48h.
+**Overall:** 🟡 WATCH (no P0; agent-buzz stale + 3 open high-severity issues ISS-001/002/003).
 
-**Overall:** 🟡 WATCH (no P0; agent-buzz stale + 3 open high-severity issues).
+**Notification:** Skipped — no new threshold-crossing signal; agent-buzz staleness already notified/logged repeatedly within the 48h dedup window.
 
 **Files modified:**
-- `docs/status.md` — regenerated public status page (WATCH, 3 open issues, next run agent-buzz 17:30 UTC; Token pulse omitted as no token-report exists).
-- `memory/logs/2026-12-27.md` — appended the 15:49 UTC heartbeat log entry.
+- `docs/status.md` — regenerated public status page (WATCH, updated 20:12 UTC, next run autoresearch 07:00 UTC). Token pulse omitted (no token-report file).
+- `memory/logs/2026-12-27.md` — appended the 20:12 UTC run log.
 
-**Follow-ups (operator action, not new):** ISS-002 needs `XAI_API_KEY`; ISS-001 `autoresearch` var still points to non-existent `Agents` skill; ISS-003 scheduler intermittency persists.
-
-Both files land on `main` via the workflow's auto-commit step — no git commands needed here.
+**Follow-up:** ISS-002/ISS-003 remain the blockers for agent-buzz re-dispatch — operator action (set `XAI_API_KEY`, fix scheduler intermittency) still needed.
