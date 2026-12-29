@@ -1,0 +1,134 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat"
+      },
+      "children": [
+        "alert",
+        "separator1",
+        "details_section",
+        "separator2",
+        "stale_section",
+        "separator3",
+        "summary_section"
+      ]
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "🔴 DEGRADED — scheduler dark again",
+        "message": "heartbeat last succeeded 2026-12-27 20:13 UTC (~48h ago). All three 12-28 slots and both 12-29 daytime slots were missed. This 20:00 run is the recovery dispatch."
+      }
+    },
+    "separator1": {
+      "type": "Separator",
+      "props": {}
+    },
+    "details_section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "details_heading",
+        "details_text"
+      ]
+    },
+    "details_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Issue",
+        "level": "h3"
+      }
+    },
+    "details_text": {
+      "type": "Text",
+      "props": {
+        "text": "Recurrence of ISS-003 (intermittent scheduler)",
+        "variant": "body"
+      }
+    },
+    "separator2": {
+      "type": "Separator",
+      "props": {}
+    },
+    "stale_section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "stale_heading",
+        "stale_items"
+      ]
+    },
+    "stale_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "🔵 Also stale",
+        "level": "h3"
+      }
+    },
+    "stale_items": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "item1",
+        "item2"
+      ]
+    },
+    "item1": {
+      "type": "Text",
+      "props": {
+        "text": "autoresearch (~60h)",
+        "variant": "body"
+      }
+    },
+    "item2": {
+      "type": "Text",
+      "props": {
+        "text": "agent-buzz (~8d, still blocked by ISS-002)",
+        "variant": "body"
+      }
+    },
+    "separator3": {
+      "type": "Separator",
+      "props": {}
+    },
+    "summary_section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "summary_heading",
+        "summary_text"
+      ]
+    },
+    "summary_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Summary",
+        "level": "h3"
+      }
+    },
+    "summary_text": {
+      "type": "Text",
+      "props": {
+        "text": "No open PRs, no urgent issues",
+        "variant": "body"
+      }
+    }
+  }
+}
