@@ -1,0 +1,165 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "Agent Buzz",
+        "description": "2026-12-31"
+      },
+      "children": [
+        "alert-failure",
+        "sep-1",
+        "main-stack"
+      ]
+    },
+    "alert-failure": {
+      "type": "Alert",
+      "props": {
+        "title": "All sources failed",
+        "type": "error"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "main-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "reason-stack",
+        "sources-section",
+        "outcome-section"
+      ]
+    },
+    "reason-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "reason-heading",
+        "reason-1",
+        "reason-2"
+      ]
+    },
+    "reason-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Failure Details",
+        "level": "h4"
+      }
+    },
+    "reason-1": {
+      "type": "Text",
+      "props": {
+        "text": "XAI_API_KEY unavailable (harness refuses any command referencing the secret), so Grok x_search tiers 1–2 can't run"
+      }
+    },
+    "reason-2": {
+      "type": "Text",
+      "props": {
+        "text": "WebSearch fallback returned only aggregator briefs and press releases — no X tweets with engagement counts or fresh status links in the 30h window"
+      }
+    },
+    "sources-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "sources-heading",
+        "sources-badges"
+      ]
+    },
+    "sources-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Attempted Sources",
+        "level": "h4"
+      }
+    },
+    "sources-badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-tencent",
+        "badge-autonknowme",
+        "badge-gemini",
+        "badge-copilot"
+      ]
+    },
+    "badge-tencent": {
+      "type": "Badge",
+      "props": {
+        "text": "Tencent AI Gateway",
+        "variant": "outline"
+      }
+    },
+    "badge-autonknowme": {
+      "type": "Badge",
+      "props": {
+        "text": "Autonknowme agent-identity",
+        "variant": "outline"
+      }
+    },
+    "badge-gemini": {
+      "type": "Badge",
+      "props": {
+        "text": "Google Gemini agent",
+        "variant": "outline"
+      }
+    },
+    "badge-copilot": {
+      "type": "Badge",
+      "props": {
+        "text": "Copilot Fusion",
+        "variant": "outline"
+      }
+    },
+    "outcome-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "outcome-heading",
+        "outcome-text",
+        "issue-ref"
+      ]
+    },
+    "outcome-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Outcome",
+        "level": "h4"
+      }
+    },
+    "outcome-text": {
+      "type": "Text",
+      "props": {
+        "text": "No curated feed today."
+      }
+    },
+    "issue-ref": {
+      "type": "Text",
+      "props": {
+        "text": "Root cause tracked as ISS-002",
+        "variant": "caption"
+      }
+    }
+  }
+}
