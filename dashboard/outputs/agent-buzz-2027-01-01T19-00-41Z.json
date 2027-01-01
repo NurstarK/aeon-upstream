@@ -1,0 +1,160 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "agent-buzz",
+        "description": "2027-01-01"
+      },
+      "children": [
+        "alert",
+        "sep1",
+        "sources",
+        "sep2",
+        "results"
+      ]
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "All sources failed",
+        "message": "Unable to fetch candidates"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sources": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "sources-label",
+        "xai-source",
+        "ws-source"
+      ]
+    },
+    "sources-label": {
+      "type": "Heading",
+      "props": {
+        "text": "Source Details",
+        "level": "h3"
+      }
+    },
+    "xai-source": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "xai-badge",
+        "xai-reason"
+      ]
+    },
+    "xai-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "XAI tiers 1–2",
+        "variant": "destructive"
+      }
+    },
+    "xai-reason": {
+      "type": "Text",
+      "props": {
+        "text": "Unavailable — XAI_API_KEY unset/unreferenceable (ISS-002)",
+        "variant": "body"
+      }
+    },
+    "ws-source": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "ws-badge",
+        "ws-reason"
+      ]
+    },
+    "ws-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "WebSearch tier 3",
+        "variant": "outline"
+      }
+    },
+    "ws-reason": {
+      "type": "Text",
+      "props": {
+        "text": "Returned only aggregator briefs & press releases. 0 X tweets with engagement counts or fresh status/<id> links.",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "results": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "results-label",
+        "results-row",
+        "fabrication"
+      ]
+    },
+    "results-label": {
+      "type": "Heading",
+      "props": {
+        "text": "Results",
+        "level": "h3"
+      }
+    },
+    "results-row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "lg"
+      },
+      "children": [
+        "candidates-stat",
+        "kept-stat"
+      ]
+    },
+    "candidates-stat": {
+      "type": "Stat",
+      "props": {
+        "label": "Candidates",
+        "value": "0"
+      }
+    },
+    "kept-stat": {
+      "type": "Stat",
+      "props": {
+        "label": "Kept",
+        "value": "0"
+      }
+    },
+    "fabrication": {
+      "type": "Text",
+      "props": {
+        "text": "No fabrication.",
+        "variant": "muted"
+      }
+    }
+  }
+}
