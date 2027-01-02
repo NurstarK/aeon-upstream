@@ -1,0 +1,218 @@
+{
+  "root": "card-main",
+  "state": {},
+  "elements": {
+    "card-main": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat"
+      },
+      "children": [
+        "alert-degraded",
+        "sep1",
+        "p0-section",
+        "sep2",
+        "p3-section",
+        "sep3",
+        "summary-section"
+      ]
+    },
+    "alert-degraded": {
+      "type": "Alert",
+      "props": {
+        "title": "🔴 DEGRADED",
+        "message": "Fleet heartbeat gap",
+        "type": "error"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "p0-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "p0-heading",
+        "p0-stat",
+        "p0-threshold",
+        "p0-root-cause"
+      ]
+    },
+    "p0-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "🔴 P0: heartbeat",
+        "level": "h3"
+      }
+    },
+    "p0-stat": {
+      "type": "Stat",
+      "props": {
+        "label": "Last succeeded",
+        "value": "2026-12-31 09:55 UTC",
+        "delta": "~52h ago",
+        "trend": "down"
+      }
+    },
+    "p0-threshold": {
+      "type": "Text",
+      "props": {
+        "text": "Self-check threshold: >36h",
+        "variant": "caption"
+      }
+    },
+    "p0-root-cause": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "p0-cause-text",
+        "p0-issue-link"
+      ]
+    },
+    "p0-cause-text": {
+      "type": "Text",
+      "props": {
+        "text": "Root cause: agent scheduler has been skipping runs —",
+        "variant": "body"
+      }
+    },
+    "p0-issue-link": {
+      "type": "Link",
+      "props": {
+        "label": "ISS-003",
+        "href": "#ISS-003"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "p3-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "p3-heading",
+        "p3-stat",
+        "p3-threshold"
+      ]
+    },
+    "p3-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "🟡 P3: autoresearch stale",
+        "level": "h3"
+      }
+    },
+    "p3-stat": {
+      "type": "Stat",
+      "props": {
+        "label": "Last success",
+        "value": "2026-12-30 08:27 UTC",
+        "delta": "~78h ago",
+        "trend": "down"
+      }
+    },
+    "p3-threshold": {
+      "type": "Text",
+      "props": {
+        "text": "Interval exceeded: >2× its daily interval",
+        "variant": "caption"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "summary-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "summary-heading",
+        "summary-stat",
+        "summary-issues",
+        "summary-prs",
+        "summary-page"
+      ]
+    },
+    "summary-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Summary",
+        "level": "h3"
+      }
+    },
+    "summary-stat": {
+      "type": "Stat",
+      "props": {
+        "label": "Open high-severity issues",
+        "value": "3"
+      }
+    },
+    "summary-issues": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "issue-iss001",
+        "issue-iss002",
+        "issue-iss003"
+      ]
+    },
+    "issue-iss001": {
+      "type": "Link",
+      "props": {
+        "label": "ISS-001",
+        "href": "#ISS-001"
+      }
+    },
+    "issue-iss002": {
+      "type": "Link",
+      "props": {
+        "label": "ISS-002",
+        "href": "#ISS-002"
+      }
+    },
+    "issue-iss003": {
+      "type": "Link",
+      "props": {
+        "label": "ISS-003",
+        "href": "#ISS-003"
+      }
+    },
+    "summary-prs": {
+      "type": "Text",
+      "props": {
+        "text": "No open PRs or urgent issues",
+        "variant": "body"
+      }
+    },
+    "summary-page": {
+      "type": "Text",
+      "props": {
+        "text": "Status page updated",
+        "variant": "body"
+      }
+    }
+  }
+}
